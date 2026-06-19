@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Invitation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fcfbf7; 
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* SCREEN 1: THE FORMAL ENVELOPE */
+        #envelope-screen {
+            text-align: center;
+            transition: all 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .instruction-text {
+            color: #4a3b32;
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        .envelope {
+            width: 180px;
+            height: 130px;
+            background-color: #721c24; 
+            border: 2px solid #d4af37; 
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .gold-seal {
+            width: 35px;
+            height: 35px;
+            background-color: #d4af37; 
+            border-radius: 50%;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2), 0 2px 5px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .gold-seal::after {
+            content: "✨";
+            font-size: 14px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .envelope:active {
+            transform: scale(0.96);
+        }
+
+        /* SCREEN 2: THE PRANK POP-UP */
+        #prank-screen {
+            display: none;
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 350px;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            border: 2px solid #721c24;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .finger-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: shake 0.5s infinite;
+        }
+
+        .prank-title {
+            color: #721c24;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .prank-body {
+            color: #333333;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ANIMATIONS */
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-3deg); }
+            75% { transform: translateY(5px) rotate(3deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: THE ELEGANT ENVELOPE (THE BAIT) -->
+    <div id="envelope-screen">
+        <p class="instruction-text">A Private Invitation for You</p>
+        <div class="envelope" onclick="triggerPrank()">
+            <div class="gold-seal"></div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: THE MIDDLE FINGER POP-UP -->
+    <div id="prank-screen">
+        <div class="finger-emoji">🖕</div>
+        <h2 class="prank-title">Joke lg 😜</h2>
+        <p class="prank-body">
+            Tanginaka uto uto! 😂
+        </p>
+    </div>
+
+    <script>
+        function triggerPrank() {
+            // Itatago ang envelope at ipapakita ang middle finger screen
+            document.getElementById('envelope-screen').style.display = 'none';
+            document.getElementById('prank-screen').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
